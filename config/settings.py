@@ -15,7 +15,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables from the project folder.
 load_dotenv(BASE_DIR / ".env")
 
+
 # Security settings
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
@@ -23,9 +25,36 @@ if not SECRET_KEY:
         "DJANGO_SECRET_KEY is missing. Check your .env file."
     )
 
-DEBUG = True
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "[::1]",
+]
+
+# Add Render's assigned hostname when deployed.
+RENDER_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+if RENDER_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
+
+# Allow additional hosts if needed.
+EXTRA_ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "")
+
+if EXTRA_ALLOWED_HOSTS:
+    ALLOWED_HOSTS.extend(
+        host.strip()
+        for host in EXTRA_ALLOWED_HOSTS.split(",")
+        if host.strip()
+    )
+
+CSRF_TRUSTED_ORIGINS = []
+
+if RENDER_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{RENDER_HOSTNAME}"
+    )
 
 
 # Application definition
@@ -44,6 +73,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -114,6 +144,17 @@ USE_TZ = True
 # Static files
 
 STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 # Email
