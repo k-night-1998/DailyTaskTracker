@@ -1,0 +1,32 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | Daily Task Tracker</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+    <main class="auth-container">
+        <div class="auth-card">
+            <h1>Welcome Back</h1>
+            <p>Log in to manage your daily tasks.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Log In</button>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="{% url 'register' %}">Create an account</a>
+            </p>
+        </div>
+    </main>
+</body>
+</html>

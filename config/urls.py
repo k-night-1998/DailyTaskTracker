@@ -1,8 +1,8 @@
+
 from django.contrib import admin
-from django.urls import path
-from tasks import views
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.dashboard, name='dashboard'),
+    path('', include('tasks.urls')),
 ]
