@@ -1,0 +1,93 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Tracker</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <span>TaskFlow</span>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-item active">Dashboard</a>
+                <a href="#" class="nav-item">My Tasks</a>
+                <a href="#" class="nav-item">Calendar</a>
+                <a href="#" class="nav-item">Categories</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Daily Task Tracker</p>
+                <p class="sidebar-subtitle">Stay organized. Stay focused.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <button class="add-task-button">+ Add Task</button>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h2>Welcome to TaskFlow</h2>
+                    <p>Keep track of your tasks and make progress every day.</p>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h3>0</h3>
+                    <span>All of your tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h3>0</h3>
+                    <span>Waiting to be started</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>In Progress</p>
+                    <h3>0</h3>
+                    <span>Currently working on</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h3>0</h3>
+                    <span>Finished tasks</span>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p>Your latest tasks will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-icon">✓</div>
+                    <h3>No tasks yet</h3>
+                    <p>Once you add tasks, they will appear here.</p>
+                    <button class="add-task-button">+ Create Your First Task</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
