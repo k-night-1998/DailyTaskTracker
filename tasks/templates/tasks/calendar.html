@@ -1,0 +1,345 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Daily Task Tracker</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+
+    <style>
+        .calendar-container {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .calendar-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .calendar-toolbar h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .calendar-navigation {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .calendar-navigation a {
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            background: #f1f3f8;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .calendar-navigation a:hover {
+            background: #e2e6f0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            border-top: 1px solid #e8eaf0;
+            border-left: 1px solid #e8eaf0;
+        }
+
+        .calendar-weekday {
+            padding: 12px 5px;
+            text-align: center;
+            font-weight: 700;
+            background: #f7f8fc;
+            border-right: 1px solid #e8eaf0;
+            border-bottom: 1px solid #e8eaf0;
+        }
+
+        .calendar-day {
+            min-height: 125px;
+            padding: 9px;
+            border-right: 1px solid #e8eaf0;
+            border-bottom: 1px solid #e8eaf0;
+            background: white;
+            min-width: 0;
+        }
+
+        .calendar-day.other-month {
+            background: #fafafa;
+            color: #b5b5b5;
+        }
+
+        .calendar-day.today {
+            background: #f0f5ff;
+        }
+
+        .calendar-date {
+            font-weight: 700;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .today .calendar-date span {
+            background: #4169e1;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-task {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            background: #eef2ff;
+            border-left: 3px solid #4169e1;
+            padding: 7px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .calendar-task:hover {
+            background: #dfe7ff;
+        }
+
+        .calendar-task strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .calendar-task small {
+            color: #666;
+            display: block;
+            line-height: 1.5;
+        }
+
+        .calendar-task.assigned {
+            background: #f1f7f4;
+            border-left-color: #38946b;
+            cursor: default;
+        }
+
+        .calendar-task.assigned:hover {
+            background: #e6f2eb;
+        }
+
+        .priority-high {
+            color: #c0392b !important;
+            font-weight: 700;
+        }
+
+        .priority-medium {
+            color: #b7791f !important;
+            font-weight: 700;
+        }
+
+        .priority-low {
+            color: #38946b !important;
+            font-weight: 700;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-color {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+        }
+
+        .legend-blue {
+            background: #4169e1;
+        }
+
+        .legend-green {
+            background: #38946b;
+        }
+
+        .calendar-summary {
+            color: #777;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .calendar-container {
+                padding: 12px;
+                overflow-x: auto;
+            }
+
+            .calendar-grid {
+                min-width: 600px;
+            }
+
+            .calendar-day {
+                min-height: 100px;
+            }
+
+            .calendar-toolbar {
+                align-items: flex-start;
+            }
+
+            .calendar-navigation {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Daily Tracker</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+                <a href="{% url 'dashboard' %}#recent-tasks" class="nav-item">My Tasks</a>
+                <a href="{% url 'dashboard' %}#task-form" class="nav-item">Add Task</a>
+                <a href="{% url 'calendar' %}" class="nav-item active">Calendar</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-item">Log Out</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR SCHEDULE</p>
+                    <h1>Calendar</h1>
+                    <p>View your tasks and upcoming deadlines.</p>
+                </div>
+            </header>
+
+            <section class="calendar-container">
+
+                <div class="calendar-toolbar">
+                    <h2>{{ month_name }} {{ year }}</h2>
+
+                    <div class="calendar-navigation">
+                        <a href="{% url 'calendar' %}?month={{ previous_month }}&year={{ previous_year }}">
+                            Previous
+                        </a>
+
+                        <a href="{% url 'calendar' %}">
+                            Today
+                        </a>
+
+                        <a href="{% url 'calendar' %}?month={{ next_month }}&year={{ next_year }}">
+                            Next
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calendar-grid">
+
+                    <div class="calendar-weekday">Sun</div>
+                    <div class="calendar-weekday">Mon</div>
+                    <div class="calendar-weekday">Tue</div>
+                    <div class="calendar-weekday">Wed</div>
+                    <div class="calendar-weekday">Thu</div>
+                    <div class="calendar-weekday">Fri</div>
+                    <div class="calendar-weekday">Sat</div>
+
+                    {% for week in calendar_weeks %}
+                        {% for day in week %}
+                            <div class="calendar-day {% if not day.current_month %}other-month{% endif %} {% if day.is_today %}today{% endif %}">
+
+                                <div class="calendar-date">
+                                    <span>{{ day.day_number }}</span>
+                                </div>
+
+                                {% for task in day.tasks %}
+
+                                    {% if task.user == request.user %}
+                                        <a href="{% url 'edit_task' task.id %}" class="calendar-task">
+                                    {% else %}
+                                        <div class="calendar-task assigned">
+                                    {% endif %}
+
+                                        <strong>{{ task.title }}</strong>
+
+                                        <small>{{ task.status }}</small>
+
+                                        <small class="
+                                            {% if task.priority == 'High' %}priority-high
+                                            {% elif task.priority == 'Medium' %}priority-medium
+                                            {% else %}priority-low{% endif %}
+                                        ">
+                                            {{ task.priority }} Priority
+                                        </small>
+
+                                    {% if task.user == request.user %}
+                                        </a>
+                                    {% else %}
+                                        </div>
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                </div>
+
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-color legend-blue"></span>
+                        Created by you
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color legend-green"></span>
+                        Assigned to you
+                    </div>
+                </div>
+
+                <p class="calendar-summary">
+                    {{ monthly_task_count }} task{{ monthly_task_count|pluralize }} scheduled this month.
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

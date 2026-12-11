@@ -1,0 +1,125 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task - TaskFlow</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <span>TaskFlow</span>
+            </div>
+
+            <nav class="navigation">
+                <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+                <a href="{% url 'dashboard' %}#recent-tasks" class="nav-item">My Tasks</a>
+                <a href="{% url 'calendar' %}" class="nav-item">Calendar</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Daily Task Tracker</p>
+                <p class="sidebar-subtitle">Stay organized. Stay focused.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">TASK MANAGEMENT</p>
+                    <h1>Edit Task</h1>
+                </div>
+            </header>
+
+            <section class="tasks-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Update "{{ task.title }}"</h2>
+                        <p>Make changes to your task details.</p>
+                    </div>
+                </div>
+
+                <form method="POST" class="task-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="form-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">Task Title</label>
+                        {{ form.title }}
+                        {{ form.title.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Description</label>
+                        {{ form.description }}
+                        {{ form.description.errors }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.category.id_for_label }}">Category</label>
+                            {{ form.category }}
+                            {{ form.category.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.assignee.id_for_label }}">Assign To</label>
+                            {{ form.assignee }}
+                            {{ form.assignee.errors }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.priority.id_for_label }}">Priority</label>
+                            {{ form.priority }}
+                            {{ form.priority.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.status.id_for_label }}">Status</label>
+                            {{ form.status }}
+                            {{ form.status.errors }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.due_date.id_for_label }}">Due Date</label>
+                        {{ form.due_date }}
+                        {{ form.due_date.errors }}
+                    </div>
+
+                    <div class="task-actions">
+                        <button type="submit" class="add-task-button">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'dashboard' %}" class="edit-task-button">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

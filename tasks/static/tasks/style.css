@@ -13,6 +13,10 @@ body {
     color: #1e293b;
 }
 
+a {
+    text-decoration: none;
+}
+
 /* Dashboard layout */
 
 .dashboard {
@@ -114,6 +118,9 @@ h1 {
 }
 
 .add-task-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: #2563eb;
     color: white;
     border: none;
@@ -191,6 +198,7 @@ h1 {
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 30px;
 }
 
 .section-heading {
@@ -205,6 +213,234 @@ h1 {
 .section-heading p {
     color: #64748b;
     font-size: 14px;
+}
+
+/* Task form */
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Form input styling */
+
+.form-input,
+.task-form input,
+.task-form select,
+.task-form textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.form-input:hover,
+.task-form input:hover,
+.task-form select:hover,
+.task-form textarea:hover,
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #93a4bb;
+}
+
+.form-input:focus,
+.task-form input:focus,
+.task-form select:focus,
+.task-form textarea:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.task-form textarea,
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.task-form input::placeholder,
+.task-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Dropdown fields */
+
+.task-form select,
+.form-group select {
+    cursor: pointer;
+}
+
+/* Date field */
+
+.task-form input[type="date"],
+.form-group input[type="date"] {
+    cursor: pointer;
+    color: #475569;
+}
+
+/* Form rows */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-errors,
+.errorlist {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.task-form button {
+    margin-top: 5px;
+}
+
+/* Recent task cards */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.task-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.task-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-details h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #172554;
+    overflow-wrap: anywhere;
+}
+
+.task-details > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.task-meta span {
+    background-color: #eff6ff;
+    color: #1e40af;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Task action buttons */
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-card .task-actions {
+    flex-shrink: 0;
+}
+
+.edit-task-button,
+.delete-task-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
+
+.edit-task-button {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+.edit-task-button:hover {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.delete-task-button {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.delete-task-button:hover {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.task-card form {
+    margin: 0;
 }
 
 .empty-state {
@@ -284,8 +520,11 @@ h1 {
 .auth-card input {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
     font-size: 14px;
     outline: none;
     transition: 0.2s;
@@ -293,6 +532,7 @@ h1 {
 
 .auth-card input:focus {
     border-color: #3b82f6;
+    background-color: #ffffff;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
@@ -397,10 +637,35 @@ h1 {
     .stats-grid {
         grid-template-columns: 1fr;
     }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .task-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-card .task-actions {
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {
     .auth-card {
         padding: 28px 22px;
+    }
+
+    .tasks-section {
+        padding: 20px;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions > * {
+        flex: 1;
     }
 }
